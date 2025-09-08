@@ -6,6 +6,7 @@ import java.util.List;
 
 @Entity
 @DiscriminatorValue("PARENT")
+
 public class Parent extends User {
 
     @Column(name = "occupation", length = 100)

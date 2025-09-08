@@ -17,7 +17,7 @@
     import java.util.List;
 
     @Controller
-    @RequestMapping("school/admin")
+    @RequestMapping("/admin")
     // @PreAuthorize("hasAuthority('ADMIN')")
     public class AdminController {
 
