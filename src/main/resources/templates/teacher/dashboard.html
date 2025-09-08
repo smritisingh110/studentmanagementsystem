@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="fragments/layout :: head">
+    <title>Teacher Dashboard</title>
+</head>
+<body>
+    <nav th:replace="fragments/layout :: navbar" th:with="navbarClass='bg-info', brandText='Teacher Portal'"></nav>
+
+    <div class="container-fluid">
+        <div class="row">
+            <nav id="sidebarMenu" class="col-md-3 col-lg-2 d-md-block bg-light sidebar collapse">
+                <div class="position-sticky pt-3">
+                    <ul class="nav flex-column">
+                        <li class="nav-item">
+                            <a class="nav-link active" href="/teacher/dashboard">
+                                <i class="fas fa-tachometer-alt me-2"></i>Dashboard
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/teacher/classes">
+                                <i class="fas fa-school me-2"></i>My Classes
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/teacher/attendance">
+                                <i class="fas fa-calendar-check me-2"></i>Attendance
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/teacher/gradebook">
+                                <i class="fas fa-book me-2"></i>Gradebook
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/teacher/assignments">
+                                <i class="fas fa-tasks me-2"></i>Assignments
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/teacher/exams">
+                                <i class="fas fa-clipboard-list me-2"></i>Exams
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+
+            <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
+                <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+                    <h1 class="h2">
+                        <i class="fas fa-chalkboard-teacher me-2"></i>Welcome, 
+                        <span th:text="${teacher != null ? teacher.firstName + ' ' + teacher.lastName : 'Teacher'}">Teacher</span>!
+                    </h1>
+                    <div class="btn-toolbar mb-2 mb-md-0">
+                        <div class="btn-group me-2">
+                            <button type="button" class="btn btn-sm btn-outline-secondary">
+                                <i class="fas fa-calendar me-1"></i><span th:text="${#dates.format(#dates.createNow(), 'MMM dd, yyyy')}">Today</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Teacher Stats Cards -->
+                <div class="row mb-4">
+                    <div class="col-xl-3 col-md-6 mb-4">
+                        <div class="card border-left-primary shadow h-100 py-2">
+                            <div class="card-body">
+                                <div class="row no-gutters align-items-center">
+                                    <div class="col mr-2">
+                                        <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">My Classes</div>
+                                        <div class="h5 mb-0 font-weight-bold text-gray-800" th:text="${classes != null ? classes.size() : 0}">3</div>
+                                    </div>
+                                    <div class="col-auto">
+                                        <i class="fas fa-school fa-2x text-gray-300"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-xl-3 col-md-6 mb-4">
+                        <div class="card border-left-success shadow h-100 py-2">
+                            <div class="card-body">
+                                <div class="row no-gutters align-items-center">
+                                    <div class="col mr-2">
+                                        <div class="text-xs font-weight-bold text-success text-uppercase mb-1">Total Students</div>
+                                        <div class="h5 mb-0 font-weight-bold text-gray-800">87</div>
+                                    </div>
+                                    <div class="col-auto">
+                                        <i class="fas fa-user-graduate fa-2x text-gray-300"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-xl-3 col-md-6 mb-4">
+                        <div class="card border-left-info shadow h-100 py-2">
+                            <div class="card-body">
+                                <div class="row no-gutters align-items-center">
+                                    <div class="col mr-2">
+                                        <div class="text-xs font-weight-bold text-info text-uppercase mb-1">Pending Grades</div>
+                                        <div class="h5 mb-0 font-weight-bold text-gray-800">12</div>
+                                    </div>
+                                    <div class="col-auto">
+                                        <i class="fas fa-clipboard-list fa-2x text-gray-300"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-xl-3 col-md-6 mb-4">
+                        <div class="card border-left-warning shadow h-100 py-2">
+                            <div class="card-body">
+                                <div class="row no-gutters align-items-center">
+                                    <div class="col mr-2">
+                                        <div class="text-xs font-weight-bold text-warning text-uppercase mb-1">This Week</div>
+                                        <div class="h5 mb-0 font-weight-bold text-gray-800">15</div>
+                                        <small class="text-muted">Classes taught</small>
+                                    </div>
+                                    <div class="col-auto">
+                                        <i class="fas fa-calendar-week fa-2x text-gray-300"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="row mb-4">
+                    <div class="col-12">
+                        <div class="card shadow">
+                            <div class="card-header py-3">
+                                <h6 class="m-0 font-weight-bold text-primary">
+                                    <i class="fas fa-bolt me-2"></i>Quick Actions
+                                </h6>
+                            </div>
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-md-3 mb-3">
+                                        <a href="/teacher/attendance" class="btn btn-primary w-100">
+                                            <i class="fas fa-calendar-check me-2"></i>Mark Attendance
+                                        </a>
+                                    </div>
+                                    <div class="col-md-3 mb-3">
+                                        <a href="/teacher/gradebook" class="btn btn-success w-100">
+                                            <i class="fas fa-book me-2"></i>Enter Grades
+                                        </a>
+                                    </div>
+                                    <div class="col-md-3 mb-3">
+                                        <a href="/teacher/assignments" class="btn btn-info w-100">
+                                            <i class="fas fa-plus me-2"></i>Create Assignment
+                                        </a>
+                                    </div>
+                                    <div class="col-md-3 mb-3">
+                                        <a href="/teacher/exams" class="btn btn-warning w-100">
+                                            <i class="fas fa-clipboard-list me-2"></i>Schedule Exam
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <!-- My Classes -->
+                    <div class="col-lg-8 mb-4">
+                        <div class="card shadow">
+                            <div class="card-header py-3 d-flex justify-content-between align-items-center">
+                                <h6 class="m-0 font-weight-bold text-primary">
+                                    <i class="fas fa-school me-2"></i>My Classes
+                                </h6>
+                                <a href="/teacher/classes" class="btn btn-sm btn-primary">View All</a>
+                            </div>
+                            <div class="card-body">
+                                <div class="table-responsive">
+                                    <table class="table table-striped">
+                                        <thead>
+                                            <tr>
+                                                <th>Class</th>
+                                                <th>Subject</th>
+                                                <th>Students</th>
+                                                <th>Next Class</th>
+                                                <th>Actions</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr th:each="class : ${classes}" th:if="${classStat.index < 5}">
+                                                <td th:text="${class.name + ' ' + class.section}">10 A</td>
+                                                <td>Mathematics</td>
+                                                <td th:text="${class.students != null ? class.students.size() : 0}">25</td>
+                                                <td>Tomorrow 10:00 AM</td>
+                                                <td>
+                                                    <a th:href="@{'/teacher/classes/' + ${class.id} + '/students'}" 
+                                                       class="btn btn-sm btn-outline-primary">
+                                                        <i class="fas fa-users"></i>
+                                                    </a>
+                                                    <a th:href="@{'/teacher/attendance/' + ${class.id}}" 
+                                                       class="btn btn-sm btn-outline-success">
+                                                        <i class="fas fa-calendar-check"></i>
+                                                    </a>
+                                                </td>
+                                            </tr>
+                                            <tr th:if="${classes == null || classes.empty}">
+                                                <td colspan="5" class="text-center text-muted">
+                                                    <i class="fas fa-info-circle me-2"></i>No classes assigned yet
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Today's Schedule -->
+                    <div class="col-lg-4 mb-4">
+                        <div class="card shadow">
+                            <div class="card-header py-3">
+                                <h6 class="m-0 font-weight-bold text-success">
+                                    <i class="fas fa-calendar-day me-2"></i>Today's Schedule
+                                </h6>
+                            </div>
+                            <div class="card-body">
+                                <div class="schedule-item mb-3">
+                                    <div class="d-flex justify-content-between">
+                                        <div>
+                                            <h6 class="mb-1">Mathematics</h6>
+                                            <p class="mb-0 text-muted">Grade 10A</p>
+                                        </div>
+                                        <div class="text-end">
+                                            <small class="text-primary fw-bold">09:00 - 10:00</small>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="schedule-item mb-3">
+                                    <div class="d-flex justify-content-between">
+                                        <div>
+                                            <h6 class="mb-1">Physics</h6>
+                                            <p class="mb-0 text-muted">Grade 11B</p>
+                                        </div>
+                                        <div class="text-end">
+                                            <small class="text-primary fw-bold">11:00 - 12:00</small>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="schedule-item">
+                                    <div class="d-flex justify-content-between">
+                                        <div>
+                                            <h6 class="mb-1">Chemistry Lab</h6>
+                                            <p class="mb-0 text-muted">Grade 12A</p>
+                                        </div>
+                                        <div class="text-end">
+                                            <small class="text-primary fw-bold">14:00 - 15:30</small>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <div th:replace="fragments/layout :: scripts"></div>
+</body>
+</html>
